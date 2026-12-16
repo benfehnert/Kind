@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { configureApiAuth, publicPost } from "../lib/api";
 import { startOAuthSignIn } from "../lib/oauth";
+import { DEMO_ACCOUNT } from "../data/demoAccount";
 import {
   getPasswordResetRedirectUri,
   subscribeToPasswordResetLinks
@@ -19,6 +20,10 @@ async function clearExplorationStorage() {
     FEED_EXPANSION_KEY
   ]);
 }
+
+// Demo builds only: go straight in as the seeded demo user. Ignored in release
+// builds, so real users always get the login screen.
+const SKIP_LOGIN = __DEV__ && process.env.EXPO_PUBLIC_SKIP_LOGIN === "1";
 
 const AuthContext = createContext(null);
 
@@ -95,7 +100,22 @@ export function AuthProvider({ children }) {
     (async () => {
       try {
         const raw = await AsyncStorage.getItem(STORAGE_KEY);
-        if (!raw || cancelled) return;
+        if (cancelled) return;
+        if (!raw) {
+          if (!SKIP_LOGIN) return;
+          const data = await publicPost("/auth/login", {
+            email: DEMO_ACCOUNT.email,
+            password: DEMO_ACCOUNT.password
+          });
+          if (cancelled) return;
+          await saveSession({
+            token: data.token,
+            refreshToken: data.refreshToken,
+            individualId: data.individualId,
+            email: DEMO_ACCOUNT.email
+          });
+          return;
+        }
 
         const parsed = JSON.parse(raw);
         if (parsed.refreshToken) {

@@ -7,9 +7,6 @@
     "orientation": "portrait",
     "icon": "./assets/images/app-icon.png",
     "userInterfaceStyle": "light",
-    "splash": {
-      "backgroundColor": "#22401F"
-    },
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "app.kind.health"
@@ -25,6 +22,6 @@
       "backgroundColor": "#22401F",
       "display": "standalone"
     },
-    "plugins": ["expo-localization", "expo-notifications", "expo-web-browser"]
+    "plugins": ["expo-font", "expo-localization", "expo-notifications", "expo-status-bar", "expo-web-browser", ["expo-splash-screen", { "backgroundColor": "#22401F" }]]
   }
 }
