@@ -1,0 +1,57 @@
+name: iOS CI
+
+on:
+  pull_request:
+    paths:
+      - apps/mobile/**
+      - apps/api/**
+      - .github/workflows/ios-ci.yml
+  push:
+    branches:
+      - ios-build
+    paths:
+      - apps/mobile/**
+      - apps/api/**
+      - .github/workflows/ios-ci.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    name: App checks
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - run: npm ci --legacy-peer-deps
+      - run: npx expo-doctor@latest
+      - name: Bundle for iOS
+        run: npx expo export --platform ios --output-dir dist-ios
+
+  api:
+    name: API tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/api/package-lock.json
+      - run: npm ci
+      - run: npm test

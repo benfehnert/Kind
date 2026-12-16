@@ -1,0 +1,59 @@
+# Release to TestFlight by pushing a tag:
+#   ios-beta-<n>   builds against staging
+#   ios-v<x.y.z>   builds against production
+# Setup steps: docs/ios-release.md
+name: iOS release
+
+on:
+  push:
+    tags:
+      - ios-beta-*
+      - ios-v*
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Build profile
+        type: choice
+        options:
+          - preview
+          - production
+        default: preview
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      PROFILE: ${{ github.event_name == 'workflow_dispatch' && inputs.profile || (startsWith(github.ref_name, 'ios-v') && 'production' || 'preview') }}
+    steps:
+      - name: Require an Expo token
+        working-directory: .
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Add the EXPO_TOKEN repository secret. See docs/ios-release.md."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - run: npm ci --legacy-peer-deps
+      - name: Build and send to TestFlight
+        run: npx eas-cli@28 build --platform ios --profile "$PROFILE" --auto-submit --non-interactive --no-wait --message "$GITHUB_REF_NAME"
+      - name: Record the release on GitHub
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --generate-notes --title "$GITHUB_REF_NAME ($PROFILE)" --prerelease

@@ -1,0 +1,60 @@
+# Proves the native iOS project compiles. No Apple account or signing needed.
+# macOS minutes cost more, so this only runs when something native may change.
+name: iOS simulator build
+
+on:
+  push:
+    branches:
+      - ios-build
+      - main
+    paths:
+      - apps/mobile/package.json
+      - apps/mobile/package-lock.json
+      - apps/mobile/app.json
+      - apps/mobile/app.config.js
+      - .github/workflows/ios-simulator-build.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-simulator-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: apps/mobile
+    env:
+      # The downloaded app talks to an API running on the same Mac.
+      EXPO_PUBLIC_API_URL: http://localhost:4000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - run: npm ci --legacy-peer-deps
+      - name: Generate the native project
+        run: npx expo prebuild --platform ios
+      - name: Build for the simulator
+        run: |
+          set -o pipefail
+          xcodebuild -workspace ios/KindHealth.xcworkspace -scheme KindHealth \
+            -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO | tail -n 200
+      - name: Zip the app
+        run: ditto -c -k --keepParent build/Build/Products/Release-iphonesimulator/KindHealth.app KindHealth-simulator.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KindHealth-simulator
+          path: apps/mobile/KindHealth-simulator.zip
+          retention-days: 14
