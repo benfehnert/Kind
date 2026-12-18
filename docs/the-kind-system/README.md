@@ -42,7 +42,6 @@ Every change becomes a new release in `decisions/`. Nothing is edited quietly.
 
 A release becomes `Accepted` only when a named human, who isn't one of its authors, records the review in its `RELEASE.md`.
 
-- **With Claude Code:** run `/approve-kind-system`. It summarises every Proposed release, raises anything that needs clarifying (contradictions, unverified sources, rules nobody can meet yet), asks the reviewer for Accept or Reject on each decision, and records their answers. It never approves anything itself.
-- **By hand:** follow [`skills/approve-kind-system/SKILL.md`](skills/approve-kind-system/SKILL.md).
+- **On GitHub:** the release's pull request is the review. The named reviewer records Accept or Reject on each decision in the pull request, then approves it on GitHub. An agent never approves a release. (Decisions 009 and 011 of `2026.12.18`.)
 
 After it's committed, tag it `kind-system/<version>`.
