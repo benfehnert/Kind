@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Status | Proposed |
-| Reviewed | pending |
+| Status | Accepted |
+| Reviewed | Ben (owner), 2026-12-18, Touchpoint 1 |
 | Release | [`2026.12.18`](RELEASE.md) |
 | Author(s) | Grady Ng with Claude Haiku 5.5 (Claude Code) |
 | Sections / rules affected | release tagging (README "Approving a change", update skill step 7), merge check (decision 003) |

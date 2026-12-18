@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Status | Proposed |
-| Reviewed | pending |
+| Status | Accepted |
+| Reviewed | Ben (owner), 2026-12-18, Touchpoint 1 |
 | Release | [`2026.12.18`](RELEASE.md) |
 | Author(s) | Grady Ng with Claude Haiku 5.5 (Claude Code) |
 | Sections / rules affected | new registry section in `the-kind-system.md` |
@@ -26,7 +26,7 @@ Initial rows:
 
 | Component | Source of truth | Decision trail | Reviewer roles |
 |---|---|---|---|
-| Design system | `apps/mobile/src/theme/`, `apps/mobile/src/components/primitives/` | `docs/the-kind-system/decisions/` | Design reviewer; fallback Kind-readiness owner |
+| Design system | `apps/mobile/src/theme/`, `apps/mobile/src/components/primitives/` | `docs/design-system/decisions/` | Design reviewer; fallback Kind-readiness owner |
 | Exploration pipeline | to be confirmed in its own spec | its own trail, to be named | Protocol Review Board |
 | AI oversight | to be confirmed in its own spec | its own trail, to be named | Kind-readiness owner |
 | Data and de-identification | to be confirmed in its own spec | its own trail, to be named | DPO sign-off |

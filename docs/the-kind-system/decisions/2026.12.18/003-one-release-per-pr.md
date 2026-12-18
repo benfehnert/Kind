@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Status | Proposed |
-| Reviewed | pending |
+| Status | Accepted |
+| Reviewed | Ben (owner), 2026-12-18, Touchpoint 1 |
 | Release | [`2026.12.18`](RELEASE.md) |
 | Author(s) | Grady Ng with Claude Haiku 5.5 (Claude Code) |
 | Sections / rules affected | Process (§0), `update-kind-system` skill |
