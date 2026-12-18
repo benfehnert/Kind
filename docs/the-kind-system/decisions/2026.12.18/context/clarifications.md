@@ -19,6 +19,13 @@ Round 3 (principle tests):
 Round 4 (reviewer roles):
 - Q11 reviewer roles. Answer: yes. Protocol and data components keep their roles from 2026.09.29.1 (Protocol Review Board, Kind-readiness owner, DPO sign-off). The design system gets a design reviewer, with the Kind-readiness owner as fallback.
 
+Round 5 (auditable record, after the owner said the audience is "an auditable record"):
+- Facts checked: the repository is public. `context/prompt.md` was already published in PR #44. No `kind-system/*` tags exist. Commit `8194b27` is unsigned.
+- Q1 public record scope. Answer: yes. Keep decision-bearing messages, strip anything personal, drop raw transcripts. (Decision 007.)
+- Q2 release proof. Answer: yes. Signed `kind-system/<version>` tags on acceptance, verified by CI. (Decision 008.)
+- Q3 sign-off location. Answer: yes. The GitHub PR review is the source of truth; `RELEASE.md` mirrors it. (Decision 009.)
+- Q4 immutability. Answer: yes. CI fails edits to accepted folders beyond the `Superseded by` line. (Decision 010.)
+
 Facts checked while grilling (on `origin/ios-build`, `40bcb92`, and the working branch):
 - 147 hex literals across 35 files outside `apps/mobile/src/theme/`.
 - Primitives with literals: `Badge.js`, `Buttons.js`, `ChipRow.js`. Each uses `#fff`.
