@@ -1,12 +1,12 @@
-# Release 2026.12.18.5
+# Release 2026.12.18.1
 
 | Field | Value |
 |---|---|
-| Version | `2026.12.18.5` |
+| Version | `2026.12.18.1` |
 | Date | 2026-12-18 |
 | Status | Proposed |
 | Previous version | `2026.12.18.4` (PR not yet opened) |
-| Git tag | `kind-system/2026.12.18.5` — *not yet created* |
+| Git tag | `kind-system/2026.12.18.1` — *not yet created* |
 | Codebase at authoring | branch `docs/kind-system-primitives-a1-2026-12-18`, based on `origin/main`; code on `feat/iteration-a1-primitives` at `4ee6ef1` |
 | Authored by | Grady Ng with Claude Haiku 5.5 (Claude Code) |
 
@@ -22,7 +22,7 @@ Adds the shared primitives and icons that Iteration A1 needs. The code is on `fe
 
 ## Files changed
 
-- `docs/the-kind-system/decisions/2026.12.18.5/`: this release, its decision, and `context/`.
+- `docs/design-system/decisions/2026.12.18.1/`: this release, its decision, and `context/`.
 - Code (not in this branch): `apps/mobile/src/components/primitives/` and `apps/mobile/src/components/icons/ProtoIcons.js` on `feat/iteration-a1-primitives` at `4ee6ef1`.
 
 ## Figures

@@ -4,7 +4,7 @@
 |---|---|
 | Status | Proposed |
 | Reviewed | pending |
-| Release | [`2026.12.18.5`](RELEASE.md) |
+| Release | [`2026.12.18.1`](RELEASE.md) |
 | Author(s) | Grady Ng with Claude Haiku 5.5 (Claude Code) |
 | Sections / rules affected | `design-tokens.md` (primitives and icons); decision 003 of `2026.12.18` (one release per PR) |
 | Supersedes | — |
