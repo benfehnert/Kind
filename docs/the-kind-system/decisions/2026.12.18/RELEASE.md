@@ -28,10 +28,11 @@ Changes how the Kind System is scoped and how its releases work. The Kind System
 | 008 | [Accepted releases are signed tags, verified by CI](008-signed-release-tags.md) | Proposed |
 | 009 | [A reviewer's sign-off is a GitHub PR review](009-review-sign-off-on-github.md) | Proposed |
 | 010 | [Accepted release folders are immutable](010-accepted-releases-are-immutable.md) | Proposed |
+| 011 | [A release is accepted by its pull request's review, and /approve-kind-system is retired](011-retire-approve-kind-system.md) | Proposed |
 
 ## Files changed
 
-- `docs/the-kind-system/decisions/2026.12.18/`: this release, ten decisions, and `context/`.
+- `docs/the-kind-system/decisions/2026.12.18/`: this release, eleven decisions, and `context/`. Decision 011 was moved here from the `2026.12.18.1` proposal.
 - No core spec, design-token or code files are changed by this release. Applying the core spec edits waits until the release is accepted (see Open gaps).
 
 ## Figures
@@ -52,3 +53,5 @@ None.
 - The Figma and code work for #38 is not covered by this release. It needs its own release when the PR is raised, under decision 003.
 - The source-of-truth paths for the pipeline, AI oversight and data components are unconfirmed.
 - No design reviewer is named.
+- Decision 011 retires `/approve-kind-system` once this release is accepted. The skill's folder is removed in the pull request that accepts it.
+- `2026.12.18` is not split into one release per decision. That split is parked (see `context/clarifications.md`, round 6).

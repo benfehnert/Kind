@@ -31,3 +31,8 @@ Facts checked while grilling (on `origin/ios-build`, `40bcb92`, and the working 
 - Primitives with literals: `Badge.js`, `Buttons.js`, `ChipRow.js`. Each uses `#fff`.
 - The spec (`the-kind-system.md`) had no contrast or WCAG rule before this release.
 - Latest accepted release: `2026.09.30`.
+
+Round 6 (approval retirement and one decision per PR, asked after the release was merged; the owner said "Accept all three" and then "Move into 2026.12.18"):
+- Q1 Retire `/approve-kind-system`? Answer: yes. The PR review replaces it entirely. (Decision 011 of this release.)
+- Q2 Split release 2026.12.18 into one PR per decision? Answer: yes, in principle. This release does not split itself. The split is parked, and the owner has not yet decided how to do it. (See `2026.12.18.2`.)
+- Q3 Run `/update-kind-system` as the single entry point? Answer: yes. (Decision 003 of `2026.12.18.3`.)
