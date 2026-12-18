@@ -5,7 +5,7 @@
 | Version | `2026.12.18.2` |
 | Date | 2026-12-18 |
 | Status | Proposed |
-| Previous version | [`2026.12.18.1`](../2026.12.18.1/RELEASE.md) |
+| Previous version | [`2026.12.18`](../2026.12.18/RELEASE.md) |
 | Git tag | `kind-system/2026.12.18.2` — *not yet created* |
 | Codebase at authoring | branch `docs/kind-system-workflow-change-2026-12-18`, based on `origin/main` at `590f12b` |
 | Authored by | Grady Ng with Claude Haiku 5.5 (Claude Code) |
