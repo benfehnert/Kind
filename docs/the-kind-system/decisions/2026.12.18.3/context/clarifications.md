@@ -2,7 +2,7 @@
 
 Asked, and accepted in full by the owner ("Accept all three"):
 
-- Q1 Retire `/approve-kind-system`? Answer: yes. The PR review replaces it entirely. (Release 2026.12.18.1, decision 001.)
+- Q1 Retire `/approve-kind-system`? Answer: yes. The PR review replaces it entirely. (Decision 011 of `2026.12.18`.)
 - Q2 Split release 2026.12.18 into one PR per decision? Answer: yes. Each decision becomes its own PR and its own release. (Release 2026.12.18.2, decision 002. The existing 2026.12.18 folder is not split in this change; see Open gaps.)
 - Q3 Run `/update-kind-system` now to write the change? Answer: yes. `/update-kind-system` is the single entry point, and its PR body carries all the context. (Release 2026.12.18.3, decision 003.)
 
